@@ -49,7 +49,7 @@ public:
     void setID(int d){id = d; testID();}
     void setPrice(int p){price = p; testPrice();}
     void setTitle(const std::string& t){title = t;}
-    void print(std::ostream& os = std::cout) const
+    virtual void print(std::ostream& os = std::cout) const
     {// print: 매개변수를 std::ostream&로, 기본값은 std::cout으로, 
      // 공백채움문자설정(fill)과 출력폭(width)설정으로 변경하기
         os << title << "(" ;
@@ -63,7 +63,7 @@ public:
     }
     const std::string& getTitle() const {return title;}
     int getID() const {return id;}
-    int getPrice() const {return price;}
+    virtual int getPrice() const {return price;}
     
 
     // 1-4. 전위증가연산자, 후위증가연산자를 this를 이용해서 구현하세요. 리턴형식도 참조가 필요하면 참조로 리턴하게 변경하세요.
@@ -96,7 +96,7 @@ public:
     {
         return b1.price + b2.price;
     }
-    // price += p;
-    //         return *this;
+    //가상소멸자
+    virtual ~book(){} 
 };
 }

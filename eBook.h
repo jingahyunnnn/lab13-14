@@ -1,3 +1,4 @@
+#pragma once
 #include "book.h"
 
 namespace jingahyun2693303
@@ -14,17 +15,22 @@ namespace jingahyun2693303
         :book{t,d,p}, rate{r}
         {
             testRate();
-            price *= double(rate)/100;
         }
         int getRate() const{return rate;}
-        void setRate(int r) {rate = r; testRate();
-            std::cout << "in setRate():" << price << std:: endl;
-            price *= double(rate)/100; }
-        void print(std::ostream& os = std::cout) const
+        int getPrice() const override
+        {
+            return price * rate / 100;
+        }
+        void setRate(int r) 
+        {
+            rate = r; testRate();
+            price *= double(rate)/100; 
+        }
+        void print(std::ostream& os = std::cout) const override
         {
             os << title << "(" ;
             os.width(4); os.fill('0');
-            os << id << "): " << price << " won(eBook)\n";
+            os << id << "): " << getPrice() << " won(eBook)\n";
         }
         friend std::ostream& operator<<(std::ostream& os, const eBook& e)
         {
